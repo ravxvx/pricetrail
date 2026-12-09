@@ -1,0 +1,4 @@
+.pricetrail-lowest{display:block;margin-top:.25em;font-size:.8em;font-weight:400;line-height:1.4;opacity:.85}
+.pricetrail-lowest .woocommerce-Price-amount{font-weight:600}
+.pricetrail-variation .pricetrail-lowest{display:block}
+.pricetrail-block{margin:0}
