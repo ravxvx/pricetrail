@@ -1,4 +1,4 @@
-# Pricetrail – Omnibus Lowest Price History
+# Pricetrail – Omnibus lowest price history
 
 WordPress plugin by SmartSite.ie for WooCommerce stores: records every product price change and shows the lowest price from the 30 days before a discount, as the EU Omnibus Directive (Article 6a of Directive 98/6/EC) requires.
 

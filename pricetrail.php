@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Pricetrail – Omnibus Lowest Price History
+ * Plugin Name: Pricetrail
  * Description: Records every price change of your store products and shows the lowest price from the 30 days before a discount, as required by the EU Omnibus Directive. Lightweight custom table, automatic clean-up and a compliance overview.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: SmartSite.ie
  * Author URI: https://smartsite.ie/
  * License: GPL-2.0-or-later
@@ -20,7 +20,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('PRICETRAIL_VERSION', '1.0.0');
+define('PRICETRAIL_VERSION', '1.0.1');
 define('PRICETRAIL_DB_VERSION', '1.0.0');
 define('PRICETRAIL_FILE', __FILE__);
 define('PRICETRAIL_DIR', plugin_dir_path(__FILE__));

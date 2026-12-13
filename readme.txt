@@ -1,14 +1,14 @@
-=== Pricetrail – Omnibus Lowest Price History ===
+=== Pricetrail ===
 Contributors: ravxvx
 Tags: omnibus, lowest price, price history, woocommerce, eu
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show the lowest price from the 30 days before a discount, as the EU Omnibus Directive requires. Lightweight price history for WooCommerce stores.
+Omnibus lowest price history: show the lowest price from the 30 days before a discount, as EU law requires. Lightweight and honest.
 
 == Description ==
 
@@ -101,10 +101,17 @@ No. Pricetrail does not connect to any external service.
 
 == Changelog ==
 
+= 1.0.1 =
+* Shorter plugin name so the plugin slug matches the text domain "pricetrail".
+* Tested up to WordPress 7.2.
+
 = 1.0.0 =
 * First release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Name and compatibility update, no changes to your data.
 
 = 1.0.0 =
 First release.
