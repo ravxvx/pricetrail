@@ -8,10 +8,10 @@ if (!defined('ABSPATH')) {
  * CSV import, scheduled sales and spreadsheet-style bulk editors that write post meta directly.
  * An hourly background check also catches changes made straight in the database.
  */
-final class Pricetrail_Tracker {
+final class Smartsite_Omnibus_Tracker {
 
-    const RECONCILE_HOOK = 'pricetrail_reconcile';
-    const SNAPSHOT_HOOK  = 'pricetrail_snapshot_batch';
+    const RECONCILE_HOOK = 'smartsite_omnibus_reconcile';
+    const SNAPSHOT_HOOK  = 'smartsite_omnibus_snapshot_batch';
 
     private static $queue = [];
 
@@ -60,7 +60,7 @@ final class Pricetrail_Tracker {
         $type = get_post_type($post_id);
         if ('product' === $type || 'product_variation' === $type) {
             unset(self::$queue[(int) $post_id]);
-            Pricetrail_History::delete_product($post_id);
+            Smartsite_Omnibus_History::delete_product($post_id);
         }
     }
 
@@ -124,16 +124,16 @@ final class Pricetrail_Tracker {
         if (null === $state) {
             return false;
         }
-        $last = Pricetrail_History::last($product_id);
+        $last = Smartsite_Omnibus_History::last($product_id);
         if ($last && self::same($last, $state)) {
             return false;
         }
         if (!$last && null === $state['price']) {
             return false; // Nothing to remember yet.
         }
-        $written = Pricetrail_History::insert($product_id, $state, $source);
+        $written = Smartsite_Omnibus_History::insert($product_id, $state, $source);
         if ($written) {
-            do_action('pricetrail_price_recorded', (int) $product_id, $state, $source);
+            do_action('smartsite_omnibus_price_recorded', (int) $product_id, $state, $source);
         }
         return $written;
     }
@@ -142,26 +142,26 @@ final class Pricetrail_Tracker {
      * Hourly safety net: checks a batch of products against their last recorded state.
      */
     public static function reconcile() {
-        $batch  = (int) apply_filters('pricetrail_reconcile_batch_size', 300);
-        $cursor = (int) get_option('pricetrail_reconcile_cursor', 0);
+        $batch  = (int) apply_filters('smartsite_omnibus_reconcile_batch_size', 300);
+        $cursor = (int) get_option('smartsite_omnibus_reconcile_cursor', 0);
         $ids    = self::product_ids_after($cursor, $batch);
         foreach ($ids as $id) {
             self::record($id, 'check');
         }
-        update_option('pricetrail_reconcile_cursor', $ids ? (int) end($ids) : 0, false);
+        update_option('smartsite_omnibus_reconcile_cursor', $ids ? (int) end($ids) : 0, false);
     }
 
     /**
      * Starts recording the current price of every product (run after activation and from Tools).
      */
     public static function start_snapshot() {
-        update_option('pricetrail_snapshot', ['cursor' => 0, 'done' => 0, 'running' => 1, 'started' => time()], false);
+        update_option('smartsite_omnibus_snapshot', ['cursor' => 0, 'done' => 0, 'running' => 1, 'started' => time()], false);
         wp_clear_scheduled_hook(self::SNAPSHOT_HOOK);
         wp_schedule_single_event(time(), self::SNAPSHOT_HOOK);
     }
 
     public static function snapshot_batch() {
-        $state = get_option('pricetrail_snapshot', []);
+        $state = get_option('smartsite_omnibus_snapshot', []);
         if (empty($state['running'])) {
             return;
         }
@@ -172,12 +172,12 @@ final class Pricetrail_Tracker {
         if ($ids) {
             $state['cursor'] = (int) end($ids);
             $state['done']   = (int) $state['done'] + count($ids);
-            update_option('pricetrail_snapshot', $state, false);
+            update_option('smartsite_omnibus_snapshot', $state, false);
             wp_schedule_single_event(time() + 5, self::SNAPSHOT_HOOK);
         } else {
             $state['running']  = 0;
             $state['finished'] = time();
-            update_option('pricetrail_snapshot', $state, false);
+            update_option('smartsite_omnibus_snapshot', $state, false);
         }
     }
 

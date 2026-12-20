@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
  * Product editor: optional manual reference price field (simple products and variations)
  * and a "Price history" box with the recorded changes.
  */
-final class Pricetrail_Product_Fields {
+final class Smartsite_Omnibus_Product_Fields {
 
     public static function init() {
         if (!is_admin()) {
@@ -21,42 +21,42 @@ final class Pricetrail_Product_Fields {
     }
 
     private static function field_help() {
-        return __('Only fill this in if you know the lowest price from before the current promotion and Pricetrail has no history for that time (for example for a promotion that started before the plugin was installed). Leave empty to use the recorded history.', 'pricetrail');
+        return __('Only fill this in if you know the lowest price from before the current promotion and Price Ledger has no history for that time (for example for a promotion that started before the plugin was installed). Leave empty to use the recorded history.', 'smartsite-omnibus-price-ledger');
     }
 
     public static function simple_field() {
         global $product_object;
-        $value = $product_object instanceof WC_Product ? $product_object->get_meta(Pricetrail_Calculator::MANUAL_META, true) : '';
-        echo '<div class="options_group pricetrail-manual">';
+        $value = $product_object instanceof WC_Product ? $product_object->get_meta(Smartsite_Omnibus_Calculator::MANUAL_META, true) : '';
+        echo '<div class="options_group ssomnibus-manual">';
         woocommerce_wp_text_input([
-            'id'          => 'pricetrail_manual_reference',
+            'id'          => 'smartsite_omnibus_manual_reference',
             'value'       => wc_format_localized_price((string) $value),
             /* translators: %s: currency symbol */
-            'label'       => sprintf(__('Omnibus reference price (%s)', 'pricetrail'), get_woocommerce_currency_symbol()),
+            'label'       => sprintf(__('Omnibus reference price (%s)', 'smartsite-omnibus-price-ledger'), get_woocommerce_currency_symbol()),
             'data_type'   => 'price',
             'desc_tip'    => true,
             'description' => self::field_help(),
         ]);
-        wp_nonce_field('pricetrail_manual_reference', 'pricetrail_manual_nonce');
+        wp_nonce_field('smartsite_omnibus_manual_reference', 'smartsite_omnibus_manual_nonce');
         echo '</div>';
     }
 
     public static function save_simple($product) {
-        if (!isset($_POST['pricetrail_manual_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['pricetrail_manual_nonce'])), 'pricetrail_manual_reference')) {
+        if (!isset($_POST['smartsite_omnibus_manual_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['smartsite_omnibus_manual_nonce'])), 'smartsite_omnibus_manual_reference')) {
             return;
         }
-        $raw = isset($_POST['pricetrail_manual_reference']) ? sanitize_text_field(wp_unslash($_POST['pricetrail_manual_reference'])) : '';
+        $raw = isset($_POST['smartsite_omnibus_manual_reference']) ? sanitize_text_field(wp_unslash($_POST['smartsite_omnibus_manual_reference'])) : '';
         self::store($product, $raw);
     }
 
     public static function variation_field($loop, $variation_data, $variation) {
-        $value = get_post_meta($variation->ID, Pricetrail_Calculator::MANUAL_META, true);
+        $value = get_post_meta($variation->ID, Smartsite_Omnibus_Calculator::MANUAL_META, true);
         woocommerce_wp_text_input([
-            'id'            => 'pricetrail_manual_reference_' . $loop,
-            'name'          => 'pricetrail_manual_reference[' . $loop . ']',
+            'id'            => 'smartsite_omnibus_manual_reference_' . $loop,
+            'name'          => 'smartsite_omnibus_manual_reference[' . $loop . ']',
             'value'         => wc_format_localized_price((string) $value),
             /* translators: %s: currency symbol */
-            'label'         => sprintf(__('Omnibus reference price (%s)', 'pricetrail'), get_woocommerce_currency_symbol()),
+            'label'         => sprintf(__('Omnibus reference price (%s)', 'smartsite-omnibus-price-ledger'), get_woocommerce_currency_symbol()),
             'data_type'     => 'price',
             'wrapper_class' => 'form-row form-row-full',
             'desc_tip'      => true,
@@ -70,7 +70,7 @@ final class Pricetrail_Product_Fields {
         if (!$ajax_ok && !$form_ok) {
             return;
         }
-        $all = isset($_POST['pricetrail_manual_reference']) && is_array($_POST['pricetrail_manual_reference']) ? map_deep(wp_unslash($_POST['pricetrail_manual_reference']), 'sanitize_text_field') : [];
+        $all = isset($_POST['smartsite_omnibus_manual_reference']) && is_array($_POST['smartsite_omnibus_manual_reference']) ? map_deep(wp_unslash($_POST['smartsite_omnibus_manual_reference']), 'sanitize_text_field') : [];
         if (!array_key_exists($loop, $all)) {
             return;
         }
@@ -84,15 +84,15 @@ final class Pricetrail_Product_Fields {
     private static function store($product, $raw) {
         $raw = trim((string) $raw);
         if ('' === $raw) {
-            $product->delete_meta_data(Pricetrail_Calculator::MANUAL_META);
+            $product->delete_meta_data(Smartsite_Omnibus_Calculator::MANUAL_META);
         } else {
-            $product->update_meta_data(Pricetrail_Calculator::MANUAL_META, wc_format_decimal($raw));
+            $product->update_meta_data(Smartsite_Omnibus_Calculator::MANUAL_META, wc_format_decimal($raw));
         }
-        Pricetrail_Calculator::forget();
+        Smartsite_Omnibus_Calculator::forget();
     }
 
     public static function meta_box() {
-        add_meta_box('pricetrail-history', __('Price history (Omnibus)', 'pricetrail'), [__CLASS__, 'render_box'], 'product', 'normal', 'low');
+        add_meta_box('ssomnibus-history', __('Price history (Omnibus)', 'smartsite-omnibus-price-ledger'), [__CLASS__, 'render_box'], 'product', 'normal', 'low');
     }
 
     public static function render_box($post) {
@@ -102,7 +102,7 @@ final class Pricetrail_Product_Fields {
         }
         $ids = $product->is_type('variable') ? $product->get_children() : [$product->get_id()];
         if (!$ids) {
-            echo '<p>' . esc_html__('No variations yet.', 'pricetrail') . '</p>';
+            echo '<p>' . esc_html__('No variations yet.', 'smartsite-omnibus-price-ledger') . '</p>';
             return;
         }
         foreach (array_slice($ids, 0, 30) as $id) {
@@ -113,11 +113,11 @@ final class Pricetrail_Product_Fields {
             if (count($ids) > 1 || $product->is_type('variable')) {
                 echo '<h4 style="margin:1em 0 .4em">' . esc_html(wp_strip_all_tags($item->get_formatted_name())) . '</h4>';
             }
-            Pricetrail_Admin::render_reference_line($id);
-            Pricetrail_Admin::render_history_table($id, 15);
+            Smartsite_Omnibus_Admin::render_reference_line($id);
+            Smartsite_Omnibus_Admin::render_history_table($id, 15);
         }
         if (count($ids) > 30) {
-            echo '<p class="description">' . esc_html__('Only the first 30 variations are shown here. Use WP-CLI or the CSV export for the rest.', 'pricetrail') . '</p>';
+            echo '<p class="description">' . esc_html__('Only the first 30 variations are shown here. Use WP-CLI or the CSV export for the rest.', 'smartsite-omnibus-price-ledger') . '</p>';
         }
     }
 }

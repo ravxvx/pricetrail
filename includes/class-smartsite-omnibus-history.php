@@ -9,10 +9,10 @@ if (!defined('ABSPATH')) {
  *
  * phpcs:disable WordPress.DB.DirectDatabaseQuery -- the plugin's own table; results are cached per request where it matters.
  */
-final class Pricetrail_History {
+final class Smartsite_Omnibus_History {
 
-    const PRUNE_HOOK  = 'pricetrail_prune';
-    const CACHE_GROUP = 'pricetrail';
+    const PRUNE_HOOK  = 'smartsite_omnibus_prune';
+    const CACHE_GROUP = 'smartsite-omnibus-price-ledger';
 
     public static function init() {
         add_action(self::PRUNE_HOOK, [__CLASS__, 'prune']);
@@ -29,7 +29,7 @@ final class Pricetrail_History {
         $row = $wpdb->get_row(
             $wpdb->prepare(
                 'SELECT * FROM %i WHERE product_id = %d ORDER BY recorded_at DESC, id DESC LIMIT 1',
-                Pricetrail_Install::table(),
+                Smartsite_Omnibus_Install::table(),
                 $product_id
             ),
             ARRAY_A
@@ -50,7 +50,7 @@ final class Pricetrail_History {
         $rows = $wpdb->get_results(
             $wpdb->prepare(
                 'SELECT * FROM %i WHERE product_id = %d ORDER BY recorded_at ASC, id ASC',
-                Pricetrail_Install::table(),
+                Smartsite_Omnibus_Install::table(),
                 $product_id
             ),
             ARRAY_A
@@ -63,7 +63,7 @@ final class Pricetrail_History {
     public static function insert($product_id, array $state, $source) {
         global $wpdb;
         $ok = $wpdb->insert(
-            Pricetrail_Install::table(),
+            Smartsite_Omnibus_Install::table(),
             [
                 'product_id'    => (int) $product_id,
                 'price'         => $state['price'],
@@ -81,18 +81,18 @@ final class Pricetrail_History {
 
     public static function forget($product_id) {
         wp_cache_delete('rows_' . (int) $product_id, self::CACHE_GROUP);
-        Pricetrail_Calculator::forget();
+        Smartsite_Omnibus_Calculator::forget();
     }
 
     public static function delete_product($product_id) {
         global $wpdb;
-        $wpdb->delete(Pricetrail_Install::table(), ['product_id' => (int) $product_id], ['%d']);
+        $wpdb->delete(Smartsite_Omnibus_Install::table(), ['product_id' => (int) $product_id], ['%d']);
         self::forget($product_id);
     }
 
     public static function stats() {
         global $wpdb;
-        $table = Pricetrail_Install::table();
+        $table = Smartsite_Omnibus_Install::table();
         return [
             'rows'     => (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i', $table)),
             'products' => (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(DISTINCT product_id) FROM %i', $table)),
@@ -105,7 +105,7 @@ final class Pricetrail_History {
      */
     public static function export_page($product_id, $limit, $offset) {
         global $wpdb;
-        $table = Pricetrail_Install::table();
+        $table = Smartsite_Omnibus_Install::table();
         if ($product_id > 0) {
             return (array) $wpdb->get_results(
                 $wpdb->prepare('SELECT * FROM %i WHERE product_id = %d ORDER BY recorded_at DESC, id DESC LIMIT %d OFFSET %d', $table, $product_id, $limit, $offset),
@@ -127,8 +127,8 @@ final class Pricetrail_History {
      */
     public static function prune() {
         global $wpdb;
-        $table     = Pricetrail_Install::table();
-        $retention = max(Pricetrail_Settings::days() + 31, (int) Pricetrail_Settings::get('retention_days'));
+        $table     = Smartsite_Omnibus_Install::table();
+        $retention = max(Smartsite_Omnibus_Settings::days() + 31, (int) Smartsite_Omnibus_Settings::get('retention_days'));
         $cutoff    = time() - $retention * DAY_IN_SECONDS;
         $deleted   = 0;
         $last_id   = 0;
@@ -148,7 +148,7 @@ final class Pricetrail_History {
             foreach ($ids as $product_id) {
                 $product_id = (int) $product_id;
                 $last_id    = $product_id;
-                $ref        = Pricetrail_Calculator::reference($product_id);
+                $ref        = Smartsite_Omnibus_Calculator::reference($product_id);
                 $safe       = $cutoff;
                 if (!empty($ref['window_start'])) {
                     $safe = min($safe, (int) $ref['window_start']);
@@ -177,7 +177,7 @@ final class Pricetrail_History {
                 self::forget($product_id);
             }
         }
-        update_option('pricetrail_last_prune', ['time' => time(), 'deleted' => $deleted], false);
+        update_option('smartsite_omnibus_last_prune', ['time' => time(), 'deleted' => $deleted], false);
         return $deleted;
     }
 

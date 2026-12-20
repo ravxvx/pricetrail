@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Plugin version to deploy (must match pricetrail.php and readme.txt Stable tag)
+        description: Plugin version to deploy (must match smartsite-omnibus-price-ledger.php and readme.txt Stable tag)
         required: true
         default: 1.0.0
 
@@ -31,7 +31,7 @@ jobs:
 
       - name: Check that the tag matches the plugin version
         run: |
-          grep -q "Version: ${VERSION}$" pricetrail.php || { echo "Plugin header Version is not ${VERSION}"; exit 1; }
+          grep -q "Version: ${VERSION}$" smartsite-omnibus-price-ledger.php || { echo "Plugin header Version is not ${VERSION}"; exit 1; }
           grep -q "Stable tag: ${VERSION}$" readme.txt || { echo "readme.txt Stable tag is not ${VERSION}"; exit 1; }
 
       - name: Deploy to WordPress.org SVN
@@ -44,7 +44,7 @@ jobs:
           ASSETS_DIR: .wordpress-org
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-          SLUG: pricetrail
+          SLUG: smartsite-omnibus-price-ledger
           VERSION: ${{ env.VERSION }}
 
       - name: Attach the ZIP to the GitHub release

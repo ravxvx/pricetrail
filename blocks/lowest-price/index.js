@@ -7,7 +7,7 @@
 	var TextControl = wp.components.TextControl;
 	var ToggleControl = wp.components.ToggleControl;
 
-	wp.blocks.registerBlockType( 'pricetrail/lowest-price', {
+	wp.blocks.registerBlockType( 'ssomnibus/lowest-price', {
 		edit: function ( props ) {
 			var a = props.attributes;
 			return el(
@@ -18,9 +18,9 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Settings', 'pricetrail' ) },
+						{ title: __( 'Settings', 'smartsite-omnibus-price-ledger' ) },
 						el( TextControl, {
-							label: __( 'Product ID (empty = current product)', 'pricetrail' ),
+							label: __( 'Product ID (empty = current product)', 'smartsite-omnibus-price-ledger' ),
 							type: 'number',
 							value: a.productId ? String( a.productId ) : '',
 							onChange: function ( v ) {
@@ -28,7 +28,7 @@
 							},
 						} ),
 						el( ToggleControl, {
-							label: __( 'Show also when the product is not on sale', 'pricetrail' ),
+							label: __( 'Show also when the product is not on sale', 'smartsite-omnibus-price-ledger' ),
 							checked: !! a.alwaysShow,
 							onChange: function ( v ) {
 								props.setAttributes( { alwaysShow: !! v } );
@@ -38,8 +38,8 @@
 				),
 				el(
 					'p',
-					{ className: 'pricetrail-block-placeholder' },
-					__( 'Omnibus lowest price – shown on the storefront for discounted products.', 'pricetrail' )
+					{ className: 'ssomnibus-block-placeholder' },
+					__( 'Omnibus lowest price – shown on the storefront for discounted products.', 'smartsite-omnibus-price-ledger' )
 				)
 			);
 		},

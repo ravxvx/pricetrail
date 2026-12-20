@@ -6,28 +6,28 @@ if (!defined('ABSPATH')) {
 /**
  * Database table, activation, deactivation and upgrades.
  */
-final class Pricetrail_Install {
+final class Smartsite_Omnibus_Install {
 
     public static function table() {
         global $wpdb;
-        return $wpdb->prefix . 'pricetrail_history';
+        return $wpdb->prefix . 'smartsite_omnibus_history';
     }
 
     public static function activate() {
         self::install_table();
-        add_option('pricetrail_installed_at', time(), '', false);
-        Pricetrail_Tracker::schedule_events();
-        Pricetrail_Tracker::start_snapshot();
+        add_option('smartsite_omnibus_installed_at', time(), '', false);
+        Smartsite_Omnibus_Tracker::schedule_events();
+        Smartsite_Omnibus_Tracker::start_snapshot();
     }
 
     public static function deactivate() {
-        wp_clear_scheduled_hook(Pricetrail_Tracker::RECONCILE_HOOK);
-        wp_clear_scheduled_hook(Pricetrail_Tracker::SNAPSHOT_HOOK);
-        wp_clear_scheduled_hook(Pricetrail_History::PRUNE_HOOK);
+        wp_clear_scheduled_hook(Smartsite_Omnibus_Tracker::RECONCILE_HOOK);
+        wp_clear_scheduled_hook(Smartsite_Omnibus_Tracker::SNAPSHOT_HOOK);
+        wp_clear_scheduled_hook(Smartsite_Omnibus_History::PRUNE_HOOK);
     }
 
     public static function maybe_upgrade() {
-        if (get_option('pricetrail_db_version') !== PRICETRAIL_DB_VERSION) {
+        if (get_option('smartsite_omnibus_db_version') !== SMARTSITE_OMNIBUS_DB_VERSION) {
             self::install_table();
         }
     }
@@ -52,6 +52,6 @@ final class Pricetrail_Install {
         ) $collate;";
 
         dbDelta($sql);
-        update_option('pricetrail_db_version', PRICETRAIL_DB_VERSION, false);
+        update_option('smartsite_omnibus_db_version', SMARTSITE_OMNIBUS_DB_VERSION, false);
     }
 }

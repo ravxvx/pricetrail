@@ -11,9 +11,9 @@ if (!defined('ABSPATH')) {
  * reference stays fixed, as Article 6a(5) of Directive 98/6/EC allows for progressive reductions.
  * Mode "rolling": the lowest price in the last N days up to now.
  */
-final class Pricetrail_Calculator {
+final class Smartsite_Omnibus_Calculator {
 
-    const MANUAL_META = '_pricetrail_manual_reference';
+    const MANUAL_META = '_smartsite_omnibus_manual_reference';
 
     private static $memo = [];
 
@@ -29,8 +29,8 @@ final class Pricetrail_Calculator {
     public static function reference($product_id, $now = null) {
         $product_id = (int) $product_id;
         $now        = null === $now ? time() : (int) $now;
-        $days       = Pricetrail_Settings::days();
-        $mode       = Pricetrail_Settings::get('mode');
+        $days       = Smartsite_Omnibus_Settings::days();
+        $mode       = Smartsite_Omnibus_Settings::get('mode');
         $memo_key   = $product_id . ':' . $now . ':' . $days . ':' . $mode;
         if (isset(self::$memo[$memo_key])) {
             return self::$memo[$memo_key];
@@ -47,7 +47,7 @@ final class Pricetrail_Calculator {
         ];
 
         $rows = array_values(array_filter(
-            Pricetrail_History::rows($product_id),
+            Smartsite_Omnibus_History::rows($product_id),
             static function ($row) use ($now) {
                 return $row['time'] <= $now;
             }
@@ -107,7 +107,7 @@ final class Pricetrail_Calculator {
             $result['status'] = 'manual';
         }
 
-        $result = apply_filters('pricetrail_reference', $result, $product_id, $now);
+        $result = apply_filters('smartsite_omnibus_reference', $result, $product_id, $now);
         self::$memo[$memo_key] = $result;
         return $result;
     }

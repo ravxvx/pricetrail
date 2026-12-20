@@ -8,392 +8,392 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-13T14:47:14+00:00\n"
-"Project-Id-Version: Pricetrail 1.0.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pricetrail\n"
-"X-Domain: pricetrail\n"
+"POT-Creation-Date: 2026-12-20T00:34:03+00:00\n"
+"Project-Id-Version: SmartSite Omnibus Price Ledger 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/smartsite-omnibus-price-ledger\n"
+"X-Domain: smartsite-omnibus-price-ledger\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: pricetrail.php:3
-msgid "Pricetrail"
+#: smartsite-omnibus-price-ledger.php:3
+msgid "SmartSite Omnibus Price Ledger"
 msgstr ""
 
 #. Description of the plugin
-#: pricetrail.php:4
+#: smartsite-omnibus-price-ledger.php:4
 msgid "Records every price change of your store products and shows the lowest price from the 30 days before a discount, as required by the EU Omnibus Directive. Lightweight custom table, automatic clean-up and a compliance overview."
 msgstr ""
 
 #. Author of the plugin
-#: pricetrail.php:6
+#: smartsite-omnibus-price-ledger.php:6
 msgid "SmartSite.ie"
 msgstr ""
 
 #. Author URI of the plugin
-#: pricetrail.php:7
+#: smartsite-omnibus-price-ledger.php:7
 msgid "https://smartsite.ie/"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:25
-#: includes/class-pricetrail-admin.php:69
+#: includes/class-smartsite-omnibus-admin.php:25
+#: includes/class-smartsite-omnibus-admin.php:69
 msgid "Omnibus price history"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:26
+#: includes/class-smartsite-omnibus-admin.php:26
 msgid "Omnibus prices"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:51
-#: includes/class-pricetrail-plugin.php:53
+#: includes/class-smartsite-omnibus-admin.php:51
+#: includes/class-smartsite-omnibus-plugin.php:53
 msgid "Overview"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:52
+#: includes/class-smartsite-omnibus-admin.php:52
 #: blocks/lowest-price/index.js:21
 msgid "Settings"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:53
+#: includes/class-smartsite-omnibus-admin.php:53
 msgid "Tools"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:92
+#: includes/class-smartsite-omnibus-admin.php:92
 msgid "Recording the current price of every product has started in the background."
 msgstr ""
 
 #. translators: %d: number of removed history rows
-#: includes/class-pricetrail-admin.php:96
+#: includes/class-smartsite-omnibus-admin.php:96
 #, php-format
 msgid "Clean-up finished. Removed rows: %d."
 msgstr ""
 
 #. translators: %d: number of products processed so far
-#: includes/class-pricetrail-admin.php:102
+#: includes/class-smartsite-omnibus-admin.php:102
 #, php-format
 msgid "Recording current prices of all products… %d done so far. This runs in the background through WP-Cron."
 msgstr ""
 
 #. translators: %d: number of days
-#: includes/class-pricetrail-admin.php:129
+#: includes/class-smartsite-omnibus-admin.php:129
 #, php-format
 msgid "Full %d-day history"
 msgstr ""
 
 #. translators: %d: number of days
-#: includes/class-pricetrail-admin.php:132
+#: includes/class-smartsite-omnibus-admin.php:132
 #, php-format
 msgid "History covers only %d day"
 msgid_plural "History covers only %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-pricetrail-admin.php:134
+#: includes/class-smartsite-omnibus-admin.php:134
 msgid "Manual reference price"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:136
+#: includes/class-smartsite-omnibus-admin.php:136
 msgid "No price recorded before this promotion. Enter the reference price in the product, or nothing is shown."
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:138
+#: includes/class-smartsite-omnibus-admin.php:138
 msgid "Not recorded yet"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:167
+#: includes/class-smartsite-omnibus-admin.php:167
 msgid "Discounted products and variations"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:168
+#: includes/class-smartsite-omnibus-admin.php:168
 msgid "With a reference price"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:169
-#: includes/class-pricetrail-admin.php:279
+#: includes/class-smartsite-omnibus-admin.php:169
+#: includes/class-smartsite-omnibus-admin.php:279
 msgid "History shorter than the period"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:170
+#: includes/class-smartsite-omnibus-admin.php:170
 msgid "No reference price – message hidden"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:171
+#: includes/class-smartsite-omnibus-admin.php:171
 msgid "\"Discount\" not below the reference price"
 msgstr ""
 
 #. translators: 1: date, 2: number of products, 3: number of rows
-#: includes/class-pricetrail-admin.php:178
+#: includes/class-smartsite-omnibus-admin.php:178
 #, php-format
 msgid "Tracking since %1$s · %2$d products and variations · %3$d recorded price changes."
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:184
-msgid "Pricetrail only knows prices from the moment it was installed. It never invents earlier prices."
+#: includes/class-smartsite-omnibus-admin.php:184
+msgid "Price Ledger only knows prices from the moment it was installed. It never invents earlier prices."
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:186
+#: includes/class-smartsite-omnibus-admin.php:186
 msgid "No prices recorded yet. Use Tools › Record current prices now."
 msgstr ""
 
 #. translators: %d: number of products
-#: includes/class-pricetrail-admin.php:192
+#: includes/class-smartsite-omnibus-admin.php:192
 #, php-format
 msgid "Showing the first %d discounted items."
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:196
+#: includes/class-smartsite-omnibus-admin.php:196
 msgid "No products are on sale right now."
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:209
+#: includes/class-smartsite-omnibus-admin.php:209
 msgid "Product"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:210
+#: includes/class-smartsite-omnibus-admin.php:210
 msgid "Regular price"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:211
+#: includes/class-smartsite-omnibus-admin.php:211
 msgid "Sale price"
 msgstr ""
 
 #. translators: %d: number of days
-#: includes/class-pricetrail-admin.php:213
+#: includes/class-smartsite-omnibus-admin.php:213
 #, php-format
 msgid "Lowest price (%d days)"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:214
+#: includes/class-smartsite-omnibus-admin.php:214
 msgid "Real reduction"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:215
+#: includes/class-smartsite-omnibus-admin.php:215
 msgid "Sale started"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:216
+#: includes/class-smartsite-omnibus-admin.php:216
 msgid "Status"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:237
+#: includes/class-smartsite-omnibus-admin.php:237
 msgid "The sale price is not lower than the reference price, so under the Omnibus rules this is not a price reduction."
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:255
+#: includes/class-smartsite-omnibus-admin.php:255
 msgid "Period (days)"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:257
+#: includes/class-smartsite-omnibus-admin.php:257
 msgid "The EU Omnibus Directive requires at least 30 days. Some countries allow shorter periods for perishable goods or products on the market for less than 30 days."
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:259
+#: includes/class-smartsite-omnibus-admin.php:259
 msgid "Reference period"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:260
+#: includes/class-smartsite-omnibus-admin.php:260
 msgid "Days before the promotion started (recommended). The reference stays the same for the whole promotion, also when you deepen the discount."
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:261
+#: includes/class-smartsite-omnibus-admin.php:261
 msgid "Rolling: the last days up to today, including the current sale price."
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:264
+#: includes/class-smartsite-omnibus-admin.php:264
 msgid "When to show"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:265
+#: includes/class-smartsite-omnibus-admin.php:265
 msgid "Only for products on sale (what the law requires)"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:266
+#: includes/class-smartsite-omnibus-admin.php:266
 msgid "For every product with a known price history"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:269
+#: includes/class-smartsite-omnibus-admin.php:269
 msgid "Where to show"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:270
+#: includes/class-smartsite-omnibus-admin.php:270
 msgid "Single product page (also for the selected variation)"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:271
+#: includes/class-smartsite-omnibus-admin.php:271
 msgid "Shop, category and search lists, related products and blocks with product prices"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:272
-msgid "You can also place the [pricetrail_lowest_price] shortcode or the \"Omnibus lowest price\" block anywhere. Under EU rules the prior price has to be shown wherever the price reduction is announced."
+#: includes/class-smartsite-omnibus-admin.php:272
+msgid "You can also place the [smartsite_omnibus_lowest_price] shortcode or the \"Omnibus lowest price\" block anywhere. Under EU rules the prior price has to be shown wherever the price reduction is announced."
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:275
+#: includes/class-smartsite-omnibus-admin.php:275
 msgid "Message"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:277
+#: includes/class-smartsite-omnibus-admin.php:277
 msgid "Leave empty for the default text in the site language. Placeholders: {price}, {days}."
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:280
+#: includes/class-smartsite-omnibus-admin.php:280
 msgid "Show the lowest known price with the date tracking started (honest, recommended)"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:281
+#: includes/class-smartsite-omnibus-admin.php:281
 msgid "Show the normal message"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:282
+#: includes/class-smartsite-omnibus-admin.php:282
 msgid "Hide the message"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:284
-msgid "This happens in the first weeks after installing Pricetrail, or for new products. Placeholders: {price}, {date}."
+#: includes/class-smartsite-omnibus-admin.php:284
+msgid "This happens in the first weeks after installing Price Ledger, or for new products. Placeholders: {price}, {date}."
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:287
+#: includes/class-smartsite-omnibus-admin.php:287
 msgid "Keep history for (days)"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:289
+#: includes/class-smartsite-omnibus-admin.php:289
 msgid "Older changes are removed every day, except the ones still needed for a running promotion. Only changes are stored, so the table stays small."
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:291
+#: includes/class-smartsite-omnibus-admin.php:291
 msgid "Uninstall"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:292
+#: includes/class-smartsite-omnibus-admin.php:292
 msgid "Delete the price history and settings when the plugin is deleted"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:293
+#: includes/class-smartsite-omnibus-admin.php:293
 msgid "Keep this off if you may need the history as evidence of your past prices."
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:311
+#: includes/class-smartsite-omnibus-admin.php:311
 msgid "Record current prices now"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:312
+#: includes/class-smartsite-omnibus-admin.php:312
 msgid "Checks every product and variation and records its price if it changed since the last record. This also runs automatically after activation and every hour for a batch of products."
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:315
+#: includes/class-smartsite-omnibus-admin.php:315
 msgid "Record current prices"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:318
+#: includes/class-smartsite-omnibus-admin.php:318
 msgid "Export history (CSV)"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:319
+#: includes/class-smartsite-omnibus-admin.php:319
 msgid "Download the recorded price changes, for example as evidence for a consumer authority. Leave the product ID empty to export everything."
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:322
+#: includes/class-smartsite-omnibus-admin.php:322
 msgid "Product or variation ID"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:323
+#: includes/class-smartsite-omnibus-admin.php:323
 msgid "Download CSV"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:327
+#: includes/class-smartsite-omnibus-admin.php:327
 msgid "Clean up old history"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:328
+#: includes/class-smartsite-omnibus-admin.php:328
 msgid "Runs daily. Removes changes older than the retention period you set, keeping what running promotions still need."
 msgstr ""
 
 #. translators: 1: date and time, 2: number of rows
-#: includes/class-pricetrail-admin.php:331
+#: includes/class-smartsite-omnibus-admin.php:331
 #, php-format
 msgid "Last run: %1$s, removed rows: %2$d."
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:335
+#: includes/class-smartsite-omnibus-admin.php:335
 msgid "Clean up now"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:343
+#: includes/class-smartsite-omnibus-admin.php:343
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:423
+#: includes/class-smartsite-omnibus-admin.php:423
 msgid "Current reference (lowest) price:"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:432
+#: includes/class-smartsite-omnibus-admin.php:432
 msgid "No price changes recorded yet."
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:437
+#: includes/class-smartsite-omnibus-admin.php:437
 msgid "Date"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:437
+#: includes/class-smartsite-omnibus-admin.php:437
 msgid "Price"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:437
+#: includes/class-smartsite-omnibus-admin.php:437
 msgid "Regular"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:437
+#: includes/class-smartsite-omnibus-admin.php:437
 msgid "Sale"
 msgstr ""
 
-#: includes/class-pricetrail-admin.php:437
+#: includes/class-smartsite-omnibus-admin.php:437
 msgid "Source"
 msgstr ""
 
 #. translators: %d: number of older rows
-#: includes/class-pricetrail-admin.php:450
+#: includes/class-smartsite-omnibus-admin.php:450
 #, php-format
 msgid "%d older changes are not shown. Use the CSV export to see all."
 msgstr ""
 
 #. translators: 1: lowest price, 2: highest price
-#: includes/class-pricetrail-admin.php:496
+#: includes/class-smartsite-omnibus-admin.php:496
 #, php-format
 msgid "Price over time: lowest %1$s, highest %2$s"
 msgstr ""
 
-#: includes/class-pricetrail-plugin.php:48
-msgid "Pricetrail needs WooCommerce to be installed and active."
+#: includes/class-smartsite-omnibus-plugin.php:48
+msgid "SmartSite Omnibus Price Ledger needs WooCommerce to be installed and active."
 msgstr ""
 
-#: includes/class-pricetrail-product-fields.php:24
-msgid "Only fill this in if you know the lowest price from before the current promotion and Pricetrail has no history for that time (for example for a promotion that started before the plugin was installed). Leave empty to use the recorded history."
+#: includes/class-smartsite-omnibus-product-fields.php:24
+msgid "Only fill this in if you know the lowest price from before the current promotion and Price Ledger has no history for that time (for example for a promotion that started before the plugin was installed). Leave empty to use the recorded history."
 msgstr ""
 
 #. translators: %s: currency symbol
-#: includes/class-pricetrail-product-fields.php:35
-#: includes/class-pricetrail-product-fields.php:59
+#: includes/class-smartsite-omnibus-product-fields.php:35
+#: includes/class-smartsite-omnibus-product-fields.php:59
 #, php-format
 msgid "Omnibus reference price (%s)"
 msgstr ""
 
-#: includes/class-pricetrail-product-fields.php:95
+#: includes/class-smartsite-omnibus-product-fields.php:95
 msgid "Price history (Omnibus)"
 msgstr ""
 
-#: includes/class-pricetrail-product-fields.php:105
+#: includes/class-smartsite-omnibus-product-fields.php:105
 msgid "No variations yet."
 msgstr ""
 
-#: includes/class-pricetrail-product-fields.php:120
+#: includes/class-smartsite-omnibus-product-fields.php:120
 msgid "Only the first 30 variations are shown here. Use WP-CLI or the CSV export for the rest."
 msgstr ""
 
 #. translators: {price} and {days} are placeholders replaced by the plugin, keep them untranslated.
-#: includes/class-pricetrail-settings.php:58
+#: includes/class-smartsite-omnibus-settings.php:58
 msgid "Lowest price in the {days} days before the discount: {price}"
 msgstr ""
 
 #. translators: {price} and {date} are placeholders replaced by the plugin, keep them untranslated.
-#: includes/class-pricetrail-settings.php:67
+#: includes/class-smartsite-omnibus-settings.php:67
 msgid "Lowest price since {date}: {price}"
 msgstr ""
 

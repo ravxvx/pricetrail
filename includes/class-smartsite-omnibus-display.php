@@ -5,22 +5,22 @@ if (!defined('ABSPATH')) {
 
 /**
  * Shows the reference price on the storefront: next to the product price, in variation
- * details, through the [pricetrail_lowest_price] shortcode and the "Omnibus lowest price" block.
+ * details, through the [smartsite_omnibus_lowest_price] shortcode and the "Omnibus lowest price" block.
  */
-final class Pricetrail_Display {
+final class Smartsite_Omnibus_Display {
 
     public static function init() {
         add_filter('woocommerce_get_price_html', [__CLASS__, 'price_html'], 20, 2);
         add_filter('woocommerce_available_variation', [__CLASS__, 'variation_data'], 20, 3);
-        add_shortcode('pricetrail_lowest_price', [__CLASS__, 'shortcode']);
+        add_shortcode('smartsite_omnibus_lowest_price', [__CLASS__, 'shortcode']);
         add_action('init', [__CLASS__, 'register_block']);
         add_action('wp_enqueue_scripts', [__CLASS__, 'register_style']);
     }
 
     public static function register_style() {
-        wp_register_style('pricetrail-front', PRICETRAIL_URL . 'assets/front.css', [], PRICETRAIL_VERSION);
+        wp_register_style('ssomnibus-front', SMARTSITE_OMNIBUS_URL . 'assets/front.css', [], SMARTSITE_OMNIBUS_VERSION);
         if (function_exists('is_woocommerce') && (is_woocommerce() || is_cart())) {
-            wp_enqueue_style('pricetrail-front');
+            wp_enqueue_style('ssomnibus-front');
         }
     }
 
@@ -38,23 +38,23 @@ final class Pricetrail_Display {
             return self::variable_message($product, $force);
         }
         $on_sale = $product->is_on_sale();
-        if (!$force && !$on_sale && 'always' !== Pricetrail_Settings::get('show_when')) {
+        if (!$force && !$on_sale && 'always' !== Smartsite_Omnibus_Settings::get('show_when')) {
             return '';
         }
 
-        $ref = Pricetrail_Calculator::reference($product->get_id());
+        $ref = Smartsite_Omnibus_Calculator::reference($product->get_id());
         if (null === $ref['lowest'] || in_array($ref['status'], ['no_history', 'no_presale_history'], true)) {
             return '';
         }
 
-        $template = Pricetrail_Settings::text();
+        $template = Smartsite_Omnibus_Settings::text();
         if ('partial' === $ref['status']) {
-            $partial = Pricetrail_Settings::get('partial');
+            $partial = Smartsite_Omnibus_Settings::get('partial');
             if ('hide' === $partial) {
                 return '';
             }
             if ('since' === $partial) {
-                $template = Pricetrail_Settings::text_partial();
+                $template = Smartsite_Omnibus_Settings::text_partial();
             }
         }
 
@@ -63,14 +63,14 @@ final class Pricetrail_Display {
         $text          = esc_html($template);
         $text          = str_replace(
             ['{price}', '{days}', '{date}'],
-            [wc_price($display_price), esc_html((string) Pricetrail_Settings::days()), esc_html($date)],
+            [wc_price($display_price), esc_html((string) Smartsite_Omnibus_Settings::days()), esc_html($date)],
             $text
         );
 
-        $html = '<span class="pricetrail-lowest" data-status="' . esc_attr($ref['status']) . '">' . $text . '</span>';
-        wp_enqueue_style('pricetrail-front');
+        $html = '<span class="ssomnibus-lowest" data-status="' . esc_attr($ref['status']) . '">' . $text . '</span>';
+        wp_enqueue_style('ssomnibus-front');
 
-        return (string) apply_filters('pricetrail_message_html', $html, $product, $ref);
+        return (string) apply_filters('smartsite_omnibus_message_html', $html, $product, $ref);
     }
 
     /**
@@ -81,7 +81,7 @@ final class Pricetrail_Display {
         $refs = [];
         foreach ($product->get_visible_children() as $child_id) {
             $child = wc_get_product($child_id);
-            if (!$child || (!$force && !$child->is_on_sale() && 'always' !== Pricetrail_Settings::get('show_when'))) {
+            if (!$child || (!$force && !$child->is_on_sale() && 'always' !== Smartsite_Omnibus_Settings::get('show_when'))) {
                 continue;
             }
             $message = self::message($child, $force);
@@ -100,7 +100,7 @@ final class Pricetrail_Display {
         if ((is_admin() && !wp_doing_ajax()) || '' === (string) $html || !$product instanceof WC_Product) {
             return $html;
         }
-        if (false !== strpos($html, 'pricetrail-lowest')) {
+        if (false !== strpos($html, 'ssomnibus-lowest')) {
             return $html;
         }
         if (!self::context_enabled($product)) {
@@ -114,30 +114,30 @@ final class Pricetrail_Display {
      * Variations whose prices are all equal get no price HTML from WooCommerce, so add the message.
      */
     public static function variation_data($data, $parent, $variation) {
-        if (!Pricetrail_Settings::get('show_single') || !$variation instanceof WC_Product) {
+        if (!Smartsite_Omnibus_Settings::get('show_single') || !$variation instanceof WC_Product) {
             return $data;
         }
         $current = isset($data['price_html']) ? (string) $data['price_html'] : '';
-        if (false !== strpos($current, 'pricetrail-lowest')) {
+        if (false !== strpos($current, 'ssomnibus-lowest')) {
             return $data;
         }
         $message = self::message($variation);
         if ('' !== $message) {
-            $data['price_html'] = $current . '<span class="price pricetrail-variation">' . $message . '</span>';
+            $data['price_html'] = $current . '<span class="price ssomnibus-variation">' . $message . '</span>';
         }
         return $data;
     }
 
     private static function context_enabled($product) {
         if ($product->is_type('variation')) {
-            return (bool) Pricetrail_Settings::get('show_single');
+            return (bool) Smartsite_Omnibus_Settings::get('show_single');
         }
         $is_main = is_singular('product') && (int) get_queried_object_id() === (int) $product->get_id();
         if ($is_main) {
             // Only the main price, not related products or upsells on the same page.
-            return (bool) Pricetrail_Settings::get('show_single') && !self::in_loop();
+            return (bool) Smartsite_Omnibus_Settings::get('show_single') && !self::in_loop();
         }
-        return (bool) Pricetrail_Settings::get('show_loop');
+        return (bool) Smartsite_Omnibus_Settings::get('show_loop');
     }
 
     private static function in_loop() {
@@ -149,10 +149,10 @@ final class Pricetrail_Display {
     }
 
     /**
-     * [pricetrail_lowest_price id="123" show="sale|always"]
+     * [smartsite_omnibus_lowest_price id="123" show="sale|always"]
      */
     public static function shortcode($atts) {
-        $atts = shortcode_atts(['id' => 0, 'show' => 'sale'], $atts, 'pricetrail_lowest_price');
+        $atts = shortcode_atts(['id' => 0, 'show' => 'sale'], $atts, 'smartsite_omnibus_lowest_price');
         return self::render_for((int) $atts['id'], 'always' === $atts['show']);
     }
 
@@ -165,20 +165,20 @@ final class Pricetrail_Display {
             return '';
         }
         $message = self::message($product, $force);
-        return '' === $message ? '' : '<p class="pricetrail-block">' . $message . '</p>';
+        return '' === $message ? '' : '<p class="ssomnibus-block">' . $message . '</p>';
     }
 
     public static function register_block() {
         wp_register_script(
-            'pricetrail-block-editor',
-            PRICETRAIL_URL . 'blocks/lowest-price/index.js',
+            'ssomnibus-block-editor',
+            SMARTSITE_OMNIBUS_URL . 'blocks/lowest-price/index.js',
             ['wp-blocks', 'wp-element', 'wp-i18n', 'wp-block-editor', 'wp-components'],
-            PRICETRAIL_VERSION,
+            SMARTSITE_OMNIBUS_VERSION,
             true
         );
-        wp_set_script_translations('pricetrail-block-editor', 'pricetrail');
+        wp_set_script_translations('ssomnibus-block-editor', 'smartsite-omnibus-price-ledger');
         register_block_type(
-            PRICETRAIL_DIR . 'blocks/lowest-price',
+            SMARTSITE_OMNIBUS_DIR . 'blocks/lowest-price',
             [
                 'render_callback' => [__CLASS__, 'render_block'],
             ]

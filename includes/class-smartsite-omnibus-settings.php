@@ -6,9 +6,9 @@ if (!defined('ABSPATH')) {
 /**
  * Plugin settings stored in one option.
  */
-final class Pricetrail_Settings {
+final class Smartsite_Omnibus_Settings {
 
-    const OPTION = 'pricetrail_settings';
+    const OPTION = 'smartsite_omnibus_settings';
 
     private static $cache = null;
 
@@ -55,7 +55,7 @@ final class Pricetrail_Settings {
         $text = trim((string) self::get('text'));
         if ('' === $text) {
             /* translators: {price} and {days} are placeholders replaced by the plugin, keep them untranslated. */
-            $text = __('Lowest price in the {days} days before the discount: {price}', 'pricetrail');
+            $text = __('Lowest price in the {days} days before the discount: {price}', 'smartsite-omnibus-price-ledger');
         }
         return $text;
     }
@@ -64,7 +64,7 @@ final class Pricetrail_Settings {
         $text = trim((string) self::get('text_partial'));
         if ('' === $text) {
             /* translators: {price} and {date} are placeholders replaced by the plugin, keep them untranslated. */
-            $text = __('Lowest price since {date}: {price}', 'pricetrail');
+            $text = __('Lowest price since {date}: {price}', 'smartsite-omnibus-price-ledger');
         }
         return $text;
     }

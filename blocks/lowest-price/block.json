@@ -1,13 +1,13 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "pricetrail/lowest-price",
+	"name": "ssomnibus/lowest-price",
 	"title": "Omnibus lowest price",
 	"category": "woocommerce",
 	"icon": "chart-line",
 	"description": "Shows the lowest price from the days before the current discount (EU Omnibus Directive). Outputs nothing when the product is not on sale.",
 	"keywords": [ "omnibus", "lowest price", "price history" ],
-	"textdomain": "pricetrail",
+	"textdomain": "smartsite-omnibus-price-ledger",
 	"usesContext": [ "postId", "postType" ],
 	"attributes": {
 		"productId": { "type": "number", "default": 0 },
@@ -20,5 +20,5 @@
 		"typography": { "fontSize": true },
 		"spacing": { "margin": true }
 	},
-	"editorScript": "pricetrail-block-editor"
+	"editorScript": "ssomnibus-block-editor"
 }

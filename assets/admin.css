@@ -1,15 +1,15 @@
-.pricetrail-cards{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
-.pricetrail-card{background:#fff;border:1px solid #dcdcde;border-left:4px solid #2271b1;border-radius:4px;padding:12px 16px;min-width:170px;flex:1 1 170px}
-.pricetrail-card strong{display:block;font-size:26px;line-height:1.2}
-.pricetrail-card span{color:#50575e}
-.pricetrail-card.pricetrail-warn{border-left-color:#dba617}
-.pricetrail-card.pricetrail-bad{border-left-color:#d63638}
-.pricetrail-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;line-height:1.6;background:#f0f0f1}
-.pricetrail-badge.pricetrail-ok{background:#edfaef;color:#00450c}
-.pricetrail-badge.pricetrail-warn{background:#fcf9e8;color:#614a00}
-.pricetrail-badge.pricetrail-bad{background:#fcf0f1;color:#8a2424;margin-top:4px}
-.pricetrail-badge.pricetrail-info{background:#f0f6fc;color:#0a4b78}
-td.pricetrail-bad{color:#b32d2e;font-weight:600}
-.pricetrail-tool{background:#fff;border:1px solid #dcdcde;padding:4px 16px 16px;margin:16px 0;max-width:900px}
-.pricetrail-chart{width:100%;max-width:600px;height:80px;color:#2271b1;background:#f6f7f7;border-radius:4px;display:block}
-.pricetrail-history{max-width:900px;margin-bottom:12px}
+.ssomnibus-cards{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.ssomnibus-card{background:#fff;border:1px solid #dcdcde;border-left:4px solid #2271b1;border-radius:4px;padding:12px 16px;min-width:170px;flex:1 1 170px}
+.ssomnibus-card strong{display:block;font-size:26px;line-height:1.2}
+.ssomnibus-card span{color:#50575e}
+.ssomnibus-card.ssomnibus-warn{border-left-color:#dba617}
+.ssomnibus-card.ssomnibus-bad{border-left-color:#d63638}
+.ssomnibus-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;line-height:1.6;background:#f0f0f1}
+.ssomnibus-badge.ssomnibus-ok{background:#edfaef;color:#00450c}
+.ssomnibus-badge.ssomnibus-warn{background:#fcf9e8;color:#614a00}
+.ssomnibus-badge.ssomnibus-bad{background:#fcf0f1;color:#8a2424;margin-top:4px}
+.ssomnibus-badge.ssomnibus-info{background:#f0f6fc;color:#0a4b78}
+td.ssomnibus-bad{color:#b32d2e;font-weight:600}
+.ssomnibus-tool{background:#fff;border:1px solid #dcdcde;padding:4px 16px 16px;margin:16px 0;max-width:900px}
+.ssomnibus-chart{width:100%;max-width:600px;height:80px;color:#2271b1;background:#f6f7f7;border-radius:4px;display:block}
+.ssomnibus-history{max-width:900px;margin-bottom:12px}
